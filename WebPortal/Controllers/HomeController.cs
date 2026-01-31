@@ -3,9 +3,10 @@ using WebPortal.Models;
 
 namespace WebPortal.Controllers
 {
-
+    
     public class HomeController : Controller
     {
+        private static List<RegisteredUser> users = new List<RegisteredUser>();
         public IActionResult Index()
         {
             return View();
@@ -18,6 +19,7 @@ namespace WebPortal.Controllers
         [HttpPost]
         public IActionResult Register(RegisteredUser user)
         {
+            users.Add(user);
             return Content("Information succesfully Entered");
         }
         [HttpGet]
@@ -30,6 +32,14 @@ namespace WebPortal.Controllers
         {
             return Content("THanks For the Feedback");
         }
+        [HttpGet]
+        public IActionResult UsersList()
+        {
+            ViewBag.Users = users; 
+            return View();         
+        }
+
+
 
     }
 }

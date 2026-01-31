@@ -1,0 +1,9 @@
+﻿<h3>Registered Users</h3>
+<ul>
+	@foreach(var u in ViewBag.Users)
+	{
+		<li>
+			@u.Name - @u.Email
+		</li>
+	}
+</ul>
