@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WebPortal.Models;
 
 namespace WebPortal.Controllers
 {
+
     public class HomeController : Controller
     {
         public IActionResult Index()
@@ -14,7 +16,7 @@ namespace WebPortal.Controllers
             return View();
         }
         [HttpPost]
-        public IActionResult Register(string Name,string Email)
+        public IActionResult Register(RegisteredUser user)
         {
             return Content("Information succesfully Entered");
         }
